@@ -1,5 +1,7 @@
 package ru.nsu.tumilevich;
 
+import ru.nsu.tumilevich.app.Main;
+
 import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayOutputStream;

@@ -6,3 +6,8 @@ build/
 !gradle/wrapper/gradle-wrapper.jar
 *.class
 docs/
+
+target/
+.oop-checker-work/
+config/oop-checker-work/
+report.html

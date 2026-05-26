@@ -1,5 +1,8 @@
 package ru.nsu.tumilevich;
 
+import ru.nsu.tumilevich.config.CheckSettings;
+import ru.nsu.tumilevich.grade.GradeConverter;
+
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

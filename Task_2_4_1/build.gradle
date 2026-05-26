@@ -7,8 +7,14 @@ plugins {
 group = 'ru.nsu.tumilevich'
 version = '1.0.0'
 
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
 application {
-    mainClass = 'ru.nsu.tumilevich.Main'
+    mainClass = 'ru.nsu.tumilevich.app.Main'
 }
 
 dependencies {
@@ -24,7 +30,6 @@ test {
 
 jacocoTestReport {
     dependsOn test
-
     reports {
         xml.required = true
         html.required = true
@@ -34,7 +39,6 @@ jacocoTestReport {
 
 jacocoTestCoverageVerification {
     dependsOn jacocoTestReport
-
     violationRules {
         rule {
             limit {

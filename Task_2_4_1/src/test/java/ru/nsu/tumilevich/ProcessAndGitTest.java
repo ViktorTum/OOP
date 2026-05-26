@@ -1,5 +1,12 @@
 package ru.nsu.tumilevich;
 
+import ru.nsu.tumilevich.checker.ActivityAnalyzer;
+import ru.nsu.tumilevich.checker.GitClient;
+import ru.nsu.tumilevich.checker.ProcessResult;
+import ru.nsu.tumilevich.checker.ProcessRunner;
+import ru.nsu.tumilevich.checker.StepResult;
+import ru.nsu.tumilevich.checker.StepStatus;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 

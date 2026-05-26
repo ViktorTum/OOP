@@ -1,5 +1,26 @@
 package ru.nsu.tumilevich;
 
+import ru.nsu.tumilevich.report.CheckReport;
+import ru.nsu.tumilevich.config.CheckSettings;
+import ru.nsu.tumilevich.dsl.ConfigDsl;
+import ru.nsu.tumilevich.config.Configuration;
+import ru.nsu.tumilevich.model.ControlPoint;
+import ru.nsu.tumilevich.dsl.ControlPointDsl;
+import ru.nsu.tumilevich.model.CourseTask;
+import ru.nsu.tumilevich.dsl.GroupDsl;
+import ru.nsu.tumilevich.report.GroupReport;
+import ru.nsu.tumilevich.dsl.PointsDsl;
+import ru.nsu.tumilevich.checker.ProcessResult;
+import ru.nsu.tumilevich.dsl.SettingsDsl;
+import ru.nsu.tumilevich.checker.StepResult;
+import ru.nsu.tumilevich.checker.StepStatus;
+import ru.nsu.tumilevich.model.Student;
+import ru.nsu.tumilevich.dsl.StudentDsl;
+import ru.nsu.tumilevich.model.StudentGroup;
+import ru.nsu.tumilevich.report.StudentReport;
+import ru.nsu.tumilevich.checker.TaskCheckResult;
+import ru.nsu.tumilevich.dsl.TaskDsl;
+
 import groovy.lang.Closure;
 import org.junit.jupiter.api.Test;
 

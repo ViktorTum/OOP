@@ -1,5 +1,11 @@
 package ru.nsu.tumilevich;
 
+import ru.nsu.tumilevich.config.ConfigLoader;
+import ru.nsu.tumilevich.config.Configuration;
+import ru.nsu.tumilevich.model.ControlPoint;
+import ru.nsu.tumilevich.model.Student;
+import ru.nsu.tumilevich.model.StudentGroup;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 

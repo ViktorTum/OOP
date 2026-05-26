@@ -1,5 +1,8 @@
 package ru.nsu.tumilevich;
 
+import ru.nsu.tumilevich.checker.TestResultReader;
+import ru.nsu.tumilevich.checker.TestStats;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
