@@ -1,0 +1,6 @@
+.gradle/
+build/
+target/
+.oop-checker-work/
+config/oop-checker-work/
+report.html
