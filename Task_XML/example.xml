@@ -1,0 +1,26 @@
+<people count="9">
+  <person id="P1" name="Иван Орлов">
+    <gender value="M"/>
+    <parent value="P2"/>
+    <mother>Анна Орлова</mother>
+    <siblings val="P4 P5"/>
+    <siblings-number value="2"/>
+  </person>
+  <person name="Иван Орлов"><brother>Пётр Орлов</brother></person>
+  <person id="P2">
+    <fullname><first>Олег</first><family>Орлов</family></fullname>
+    <wife value="P3"/>
+    <children><son id="P1"/><son id="P4"/><daughter id="P5"/></children>
+    <children-number value="3"/>
+    <father>Лев Орлов</father><mother>Вера Орлова</mother>
+    <brother>Павел Орлов</brother><sister>Мария Орлова</sister>
+  </person>
+  <person><id value="P2"/><gender>male</gender></person>
+  <person id="P3" name="Анна Орлова"><children val="P1 P4 P5"/></person>
+  <person id="P4"><firstname>Пётр</firstname><surname>Орлов</surname><sister>P5</sister></person>
+  <person id="P5" name="Дарья Орлова"/>
+  <person id="P6" name="Лев Орлов"/>
+  <person id="P7" name="Вера Орлова"/>
+  <person id="P8" name="Павел Орлов"/>
+  <person id="P9" name="Мария Орлова"/>
+</people>

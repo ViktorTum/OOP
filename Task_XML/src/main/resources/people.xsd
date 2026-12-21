@@ -1,0 +1,34 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:simpleType name="Name">
+    <xs:restriction base="xs:token"><xs:minLength value="1"/></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Gender">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="M"/>
+      <xs:enumeration value="F"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="Person">
+    <xs:sequence>
+      <xs:element name="firstName" type="Name"/>
+      <xs:element name="lastName" type="Name"/>
+      <xs:choice minOccurs="0">
+        <xs:element name="husband" type="xs:IDREF"/>
+        <xs:element name="wife" type="xs:IDREF"/>
+      </xs:choice>
+      <xs:element name="father" type="xs:IDREF" minOccurs="0"/>
+      <xs:element name="mother" type="xs:IDREF" minOccurs="0"/>
+      <xs:element name="son" type="xs:IDREF" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="daughter" type="xs:IDREF" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="brother" type="xs:IDREF" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="sister" type="xs:IDREF" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+    <xs:attribute name="gender" type="Gender" use="required"/>
+  </xs:complexType>
+  <xs:element name="people">
+    <xs:complexType>
+      <xs:sequence><xs:element name="person" type="Person" maxOccurs="unbounded"/></xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
