@@ -36,7 +36,7 @@ public final class HttpSpider {
 
         private final URI serverUri;
         private final HttpClient client = HttpClient.newHttpClient();
-        private final Set<String> visitedPaths = ConcurrentHashMap.newKeySet();
+        private final Set<URI> visitedUris = ConcurrentHashMap.newKeySet();
         private final Queue<String> messages = new ConcurrentLinkedQueue<>();
         private final Phaser pendingRequests = new Phaser(1);
 
@@ -54,14 +54,25 @@ public final class HttpSpider {
         }
 
         private void addRequest(ExecutorService workers, String path) {
-            if (!visitedPaths.add(path)) {
-                return; // Один и тот же путь может встретиться у нескольких ресурсов.
+            URI requestUri;
+            try {
+                // Путь задаётся относительно корня исходного сервера, даже если начинается с //.
+                String absolutePath = path.startsWith("/") ? path : "/" + path;
+                String uri = serverUri.getScheme() + "://" + serverUri.getRawAuthority() + absolutePath;
+                int fragment = uri.indexOf('#');
+                requestUri = URI.create(fragment >= 0 ? uri.substring(0, fragment) : uri);
+            } catch (IllegalArgumentException e) {
+                System.err.printf("Некорректный путь %s: %s%n", path, e.getMessage());
+                return;
+            }
+            if (!visitedUris.add(requestUri)) {
+                return; // Один и тот же URI может встретиться у нескольких ресурсов.
             }
 
             pendingRequests.register();
             workers.submit(() -> {
                 try {
-                    ServerReply reply = load(path);
+                    ServerReply reply = load(requestUri);
                     messages.add(reply.message());
                     for (String successor : reply.successors()) {
                         addRequest(workers, successor);
@@ -75,8 +86,7 @@ public final class HttpSpider {
             });
         }
 
-        private ServerReply load(String path) throws IOException, InterruptedException {
-            URI requestUri = serverUri.resolve(path);
+        private ServerReply load(URI requestUri) throws IOException, InterruptedException {
             HttpRequest request = HttpRequest.newBuilder(requestUri)
                     .GET()
                     .timeout(REQUEST_TIMEOUT)
